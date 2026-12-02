@@ -32,7 +32,8 @@ export default function App() {
  const [categoria,setCategoria]=useState<Categoria>("Trabalho");
  const [periodo,setPeriodo]=useState<Periodo>("1º bimestre");
  const [erro,setErro]=useState("");
- const [salvando,setSalvando]=useState(false);\n const salvandoRef=useRef(false);
+ const [salvando,setSalvando]=useState(false);
+ const salvandoRef=useRef(false);
  const tela=pilha[pilha.length-1];
  const selecionada=avaliacoes.find(a=>a.id===idSelecionado);
  const visiveis=useMemo(()=>{
@@ -52,7 +53,8 @@ export default function App() {
   const t=titulo.trim(),d=descricao.trim();
   if(t.length<3){setErro("O título precisa ter pelo menos 3 caracteres.");return;}
   if(d.length<10){setErro("A descrição precisa ter pelo menos 10 caracteres.");return;}
-  salvandoRef.current=true;\n  setSalvando(true);
+  salvandoRef.current=true;
+  setSalvando(true);
   const item:Avaliacao={id:`av-${Date.now()}-${avaliacoes.length}`,titulo:t,descricao:d,categoria,periodo,situacao:"Planejada",criterio:"Critérios ainda precisam ser definidos pelo docente antes da aplicação."};
   setAvaliacoes(atual=>[item,...atual]);setIdSelecionado(item.id);setPilha(atual=>[...atual.slice(0,-1),"detalhe"]);setErro("");setSalvando(false);
  }
