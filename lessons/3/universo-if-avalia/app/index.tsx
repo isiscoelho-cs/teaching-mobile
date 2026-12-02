@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Pressable, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 
 type Categoria = "Prova" | "Trabalho" | "Projeto";
@@ -32,7 +32,7 @@ export default function App() {
  const [categoria,setCategoria]=useState<Categoria>("Trabalho");
  const [periodo,setPeriodo]=useState<Periodo>("1º bimestre");
  const [erro,setErro]=useState("");
- const [salvando,setSalvando]=useState(false);
+ const [salvando,setSalvando]=useState(false);\n const salvandoRef=useRef(false);
  const tela=pilha[pilha.length-1];
  const selecionada=avaliacoes.find(a=>a.id===idSelecionado);
  const visiveis=useMemo(()=>{
@@ -48,12 +48,12 @@ export default function App() {
  const abrir=(id:string)=>{setIdSelecionado(id);navegar("detalhe");};
  const novo=()=>{setTitulo("");setDescricao("");setCategoria("Trabalho");setPeriodo("1º bimestre");setErro("");navegar("formulario");};
  function salvar(){
-  if(salvando)return;
+  if(salvandoRef.current)return;
   const t=titulo.trim(),d=descricao.trim();
   if(t.length<3){setErro("O título precisa ter pelo menos 3 caracteres.");return;}
   if(d.length<10){setErro("A descrição precisa ter pelo menos 10 caracteres.");return;}
-  setSalvando(true);
-  const item:Avaliacao={id:`av-${Date.now()}`,titulo:t,descricao:d,categoria,periodo,situacao:"Planejada",criterio:"Critérios ainda precisam ser definidos pelo docente antes da aplicação."};
+  salvandoRef.current=true;\n  setSalvando(true);
+  const item:Avaliacao={id:`av-${Date.now()}-${avaliacoes.length}`,titulo:t,descricao:d,categoria,periodo,situacao:"Planejada",criterio:"Critérios ainda precisam ser definidos pelo docente antes da aplicação."};
   setAvaliacoes(atual=>[item,...atual]);setIdSelecionado(item.id);setPilha(atual=>[...atual.slice(0,-1),"detalhe"]);setErro("");setSalvando(false);
  }
  const opcoes=(items:readonly string[],value:string,change:(v:any)=>void)=><View style={s.opcoes}>{items.map(item=><Pressable key={item} accessibilityRole="button" accessibilityState={{selected:value===item}} onPress={()=>change(item)} style={({pressed})=>[s.chip,value===item&&s.chipAtivo,pressed&&s.pressionado]}><Text style={[s.textoChip,value===item&&s.textoChipAtivo]}>{item}</Text></Pressable>)}</View>;
