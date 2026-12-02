@@ -167,6 +167,8 @@ const styles = StyleSheet.create({
     marginTop: 20,
   },
   botao: {
+    minHeight: 48,
+    justifyContent: "center",
     backgroundColor: "#FFFFFF",
     borderColor: "#166534",
     borderRadius: 999,
