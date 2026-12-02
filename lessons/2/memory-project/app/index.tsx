@@ -67,8 +67,13 @@ function CartaoMemoria({
 }: CartaoMemoriaProps) {
   return (
     <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${memoria.titulo}. ${criarLegenda(memoria)}`}
+      accessibilityHint={selecionada ? "Fecha os detalhes desta memória" : "Abre os detalhes desta memória"}
+      accessibilityState={{ selected: selecionada, expanded: selecionada }}
+      hitSlop={6}
       onPress={() => aoSelecionar(memoria.id)}
-      style={[styles.cartao, selecionada && styles.cartaoSelecionado]}
+      style={({ pressed }) => [styles.cartao, selecionada && styles.cartaoSelecionado, pressed && styles.cartaoPressionado]}
     >
       <Text style={styles.tituloCartao}>{memoria.titulo}</Text>
       <Text style={styles.legenda}>{criarLegenda(memoria)}</Text>
@@ -124,7 +129,7 @@ export default function Index() {
             ) : null}
           </View>
         ) : (
-          <Text style={styles.vazio}>Nenhuma memória selecionada.</Text>
+          <Text accessibilityLiveRegion="polite" style={styles.vazio}>Nenhuma memória selecionada.</Text>
         )}
 
         <Text style={styles.aviso}>
