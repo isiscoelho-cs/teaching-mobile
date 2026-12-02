@@ -104,14 +104,19 @@ export default function Index() {
 
         <View style={styles.controles}>
           <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={somenteAtencao ? "Mostrar todos os indicadores" : "Filtrar indicadores que exigem atenção"}
+            accessibilityState={{ selected: somenteAtencao }}
+            accessibilityHint="Altera a lista de indicadores exibidos"
+            hitSlop={8}
             onPress={alternarFiltro}
-            style={[styles.botao, somenteAtencao && styles.botaoAtivo]}
+            style={({ pressed }) => [styles.botao, somenteAtencao && styles.botaoAtivo, pressed && styles.botaoPressionado]}
           >
             <Text style={[styles.textoBotao, somenteAtencao && styles.textoBotaoAtivo]}>
               {somenteAtencao ? "Mostrar todos" : "Somente atenção"}
             </Text>
           </Pressable>
-          <Text style={styles.contagem}>{indicadoresVisiveis.length} exibidos</Text>
+          <Text accessibilityLiveRegion="polite" style={styles.contagem}>{indicadoresVisiveis.length} indicadores exibidos</Text>
         </View>
 
         <View style={styles.lista}>
