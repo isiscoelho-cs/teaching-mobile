@@ -56,7 +56,7 @@ export default function App() {
   salvandoRef.current=true;
   setSalvando(true);
   const item:Avaliacao={id:`av-${Date.now()}-${avaliacoes.length}`,titulo:t,descricao:d,categoria,periodo,situacao:"Planejada",criterio:"Critérios ainda precisam ser definidos pelo docente antes da aplicação."};
-  setAvaliacoes(atual=>[item,...atual]);setIdSelecionado(item.id);setPilha(atual=>[...atual.slice(0,-1),"detalhe"]);setErro("");setSalvando(false);
+  setAvaliacoes(atual=>[item,...atual]);setIdSelecionado(item.id);setPilha(atual=>[...atual.slice(0,-1),"detalhe"]);setErro("");salvandoRef.current=false;setSalvando(false);
  }
  const opcoes=(items:readonly string[],value:string,change:(v:any)=>void)=><View style={s.opcoes}>{items.map(item=><Pressable key={item} accessibilityRole="button" accessibilityState={{selected:value===item}} onPress={()=>change(item)} style={({pressed})=>[s.chip,value===item&&s.chipAtivo,pressed&&s.pressionado]}><Text style={[s.textoChip,value===item&&s.textoChipAtivo]}>{item}</Text></Pressable>)}</View>;
  function filtros(){return <View style={s.filtros}>
