@@ -171,6 +171,8 @@ const styles = StyleSheet.create({
     marginTop: 20,
   },
   cartao: {
+    minHeight: 48,
+    justifyContent: "center",
     backgroundColor: "#FFFFFF",
     borderColor: "#CBD5E1",
     borderRadius: 12,
