@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Universo IF Avalia",
+    "slug": "universo-if-avalia",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {"supportsTablet": true},
+    "android": {"predictiveBackGestureEnabled": true},
+    "web": {"bundler": "metro"}
+  }
+}
