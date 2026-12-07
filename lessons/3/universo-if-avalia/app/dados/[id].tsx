@@ -1,8 +1,8 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { dados, rotulo } from "../../../../aula-07-estado-filtros/projeto/src/dados.mjs";
-import type { Registro, Trilha } from "../../../../aula-07-estado-filtros/projeto/src/tipos";
+import { dados, rotulo } from "../../src/aula07/dados.mjs";
+import type { Registro, Trilha } from "../../src/aula07/tipos";
 
 export default function DetalheDado() {
   const params = useLocalSearchParams<{ id?: string | string[]; trilha?: string | string[] }>();
