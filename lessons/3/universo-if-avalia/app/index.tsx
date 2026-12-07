@@ -70,6 +70,7 @@ export default function App() {
   <Text style={s.intro}>Organize atividades, consulte critérios e acompanhe as etapas de avaliação.</Text>
   <View style={s.acoes}><View style={s.flex}><Botao label="Nova avaliação" onPress={novo}/></View><View style={s.flex}><Botao label="Ver painel" secundario onPress={()=>navegar("painel")}/></View></View>
   <Botao label="Ações de apoio · Aula 06" secundario onPress={()=>router.push("/acoes")}/>
+  <Botao label="Dados em movimento · Aula 07" secundario onPress={()=>router.push("/dados")}/>
   {filtros()}
   <Text accessibilityLiveRegion="polite" style={s.contagem}>{visiveis.length} avaliação(ões) encontradas</Text>
   {visiveis.length===0?<View style={s.vazio}><Text style={s.tituloCartao}>Nenhum resultado</Text><Text style={s.texto}>Altere os filtros ou limpe a busca.</Text></View>:visiveis.map(a=><Pressable key={a.id} accessibilityRole="button" accessibilityLabel={`${a.titulo}. ${a.categoria}. ${a.situacao}`} accessibilityHint="Abre detalhes e critérios" onPress={()=>abrir(a.id)} style={({pressed})=>[s.cartao,pressed&&s.pressionado]}><View style={s.linha}><Text style={s.categoria}>{a.categoria.toUpperCase()}</Text><Text style={s.status}>{a.situacao}</Text></View><Text style={s.tituloCartao}>{a.titulo}</Text><Text style={s.texto}>{a.periodo}</Text><Text style={s.link}>Ver detalhes e critérios →</Text></Pressable>)}
