@@ -6,7 +6,7 @@ import { dados, rotulo } from "../../../../aula-07-estado-filtros/projeto/src/da
 import { classificarTela, filtrar, prepararLista, resumir } from "../../../../aula-07-estado-filtros/projeto/src/missoes.mjs";
 import type { Registro, Trilha } from "../../../../aula-07-estado-filtros/projeto/src/tipos";
 
-type Cenario = "dados" | "vazia" | "erro";
+type Cenario = "dados" | "vazia" | "erro" | "carregando";
 
 function Acao({ titulo, onPress, ativo = false }: { titulo: string; onPress: () => void; ativo?: boolean }) {
   return (
@@ -26,7 +26,7 @@ export default function DadosEmMovimento() {
 
   const original: Registro[] = trilha === "eda" ? dados.eda : dados.memorias;
   const base: Registro[] = cenario === "vazia" ? [] : original;
-  const status = cenario === "erro" ? "erro" : "sucesso";
+  const status = cenario === "erro" ? "erro" : cenario === "carregando" ? "carregando" : "sucesso";
   const visiveis = useMemo(
     () => filtrar(base, busca, categoria, periodo),
     [base, busca, categoria, periodo],
@@ -86,6 +86,7 @@ export default function DadosEmMovimento() {
           <Acao titulo="Com dados" ativo={cenario === "dados"} onPress={() => setCenario("dados")} />
           <Acao titulo="Base vazia" ativo={cenario === "vazia"} onPress={() => setCenario("vazia")} />
           <Acao titulo="Simular erro" ativo={cenario === "erro"} onPress={() => setCenario("erro")} />
+          <Acao titulo="Carregando" ativo={cenario === "carregando"} onPress={() => setCenario("carregando")} />
         </View>
 
         <View style={s.resumo}>
@@ -107,6 +108,7 @@ export default function DadosEmMovimento() {
           {trilha === "eda" ? <Text style={s.legenda}>Quantidades de estudantes não entram na escala percentual.</Text> : null}
         </View>
 
+        {tela === "carregando" ? <View style={s.estado}><Text style={s.estadoTitulo}>Carregando registros…</Text><Text style={s.texto}>Estado de espera simulado para testar a mensagem da interface.</Text></View> : null}
         {tela === "erro" ? <View style={s.estado}><Text style={s.estadoTitulo}>Não foi possível carregar os dados</Text><Text style={s.texto}>A falha é simulada e não altera a coleção.</Text><Acao titulo="Tentar novamente" onPress={() => setCenario("dados")} /></View> : null}
         {tela === "vazia" ? <View style={s.estado}><Text style={s.estadoTitulo}>Base vazia</Text><Text style={s.texto}>Não há registros na coleção atual.</Text></View> : null}
         {tela === "semResultado" ? <View style={s.estado}><Text style={s.estadoTitulo}>Nenhum resultado</Text><Text style={s.texto}>Altere a busca ou os filtros para encontrar registros.</Text></View> : null}
