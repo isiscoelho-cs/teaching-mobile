@@ -1,11 +1,13 @@
 name: Mobile course validation
 
 on:
-  push:
-    branches: [feat/universo-if-avalia-mobile]
   pull_request:
     branches: [main]
   workflow_dispatch:
+
+concurrency:
+  group: mobile-course-validation
+  cancel-in-progress: true
 
 permissions:
   contents: read
