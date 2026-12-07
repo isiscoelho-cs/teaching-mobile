@@ -2,9 +2,9 @@ import { useMemo, useState } from "react";
 import { router } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { dados, rotulo } from "../../../../aula-07-estado-filtros/projeto/src/dados.mjs";
-import { classificarTela, filtrar, prepararLista, resumir } from "../../../../aula-07-estado-filtros/projeto/src/missoes.mjs";
-import type { Barra, Linha, Registro, Resumo, Trilha } from "../../../../aula-07-estado-filtros/projeto/src/tipos";
+import { dados, rotulo } from "../../src/aula07/dados.mjs";
+import { classificarTela, filtrar, prepararLista, resumir } from "../../src/aula07/missoes.mjs";
+import type { Barra, Linha, Registro, Resumo, Trilha } from "../../src/aula07/tipos";
 
 type Cenario = "dados" | "vazia" | "erro" | "carregando";
 
