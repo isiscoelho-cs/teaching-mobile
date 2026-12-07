@@ -4,7 +4,7 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-
 import { SafeAreaView } from "react-native-safe-area-context";
 import { dados, rotulo } from "../../../../aula-07-estado-filtros/projeto/src/dados.mjs";
 import { classificarTela, filtrar, prepararLista, resumir } from "../../../../aula-07-estado-filtros/projeto/src/missoes.mjs";
-import type { Registro, Trilha } from "../../../../aula-07-estado-filtros/projeto/src/tipos";
+import type { Barra, Linha, Registro, Resumo, Trilha } from "../../../../aula-07-estado-filtros/projeto/src/tipos";
 
 type Cenario = "dados" | "vazia" | "erro" | "carregando";
 
@@ -27,13 +27,13 @@ export default function DadosEmMovimento() {
   const original: Registro[] = trilha === "eda" ? dados.eda : dados.memorias;
   const base: Registro[] = cenario === "vazia" ? [] : original;
   const status = cenario === "erro" ? "erro" : cenario === "carregando" ? "carregando" : "sucesso";
-  const visiveis = useMemo(
-    () => filtrar(base, busca, categoria, periodo),
+  const visiveis: Registro[] = useMemo<Registro[]>(
+    () => filtrar(base, busca, categoria, periodo) as Registro[],
     [base, busca, categoria, periodo],
   );
   const tela = classificarTela(status, base, visiveis);
-  const linhas = prepararLista(visiveis);
-  const resumo = resumir(visiveis, trilha);
+  const linhas: Linha[] = prepararLista(visiveis) as Linha[];
+  const resumo: Resumo = resumir(visiveis, trilha) as Resumo;
   const categorias = ["Todas", ...new Set(original.map((item) => item.categoria))];
   const periodos = ["Todos", ...new Set(original.map((item) => item.periodo).filter((item): item is string => Boolean(item)))];
 
