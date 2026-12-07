@@ -15,12 +15,17 @@ Para Android/iOS, use `npm start` e abra em dispositivo ou emulador. O projeto a
 - Formulário com validação de título (mínimo 3 caracteres) e descrição (mínimo 10).
 - Cadastro válido entra na coleção; entradas inválidas não são adicionadas.
 - Navegação Expo Router com lista, detalhe por ID e formulário fixo em `/acoes`, `/acoes/[id]` e `/acoes/nova`.
+- Integração da Aula 07 em `/dados`, com trilhas Memórias/EDA, busca, filtros combinados, lista com IDs estáveis, estados vazios/erro e resumo com barras derivadas do recorte.
 - Filtros combinados por texto, categoria e período.
 - Estado sem resultados e limpeza de filtros.
 - Painel com contagens e barras percentuais calculadas do recorte filtrado.
 - Alvos de toque, feedback pressionado, rótulos e estados acessíveis.
 
 ## Validação manual pendente
+- [ ] Abrir `/acoes`, acessar dois IDs diferentes, testar ID inexistente e retorno com/sem histórico.
+- [ ] Testar título com 2/3 caracteres, resumo com 9/10, espaços externos e toque duplo no formulário.
+- [ ] Em `/dados`, combinar busca, categoria e período; limpar filtros; alternar base vazia e erro.
+- [ ] Abrir detalhes de Memórias e EDA e confirmar que o recorte da lista é preservado.
 - [ ] Abrir dois detalhes diferentes e verificar os conteúdos.
 - [ ] Testar voltar em detalhe, formulário e painel.
 - [ ] Testar título e descrição inválidos; confirmar que não criam itens.
