@@ -14,7 +14,7 @@ Para Android/iOS, use `npm start` e abra em dispositivo ou emulador. O projeto a
 - Lista e detalhe variável de avaliações com IDs estáveis.
 - Formulário com validação de título (mínimo 3 caracteres) e descrição (mínimo 10).
 - Cadastro válido entra na coleção; entradas inválidas não são adicionadas.
-- Navegação por pilha local de telas e retorno ao histórico.
+- Navegação Expo Router com lista, detalhe por ID e formulário fixo em `/acoes`, `/acoes/[id]` e `/acoes/nova`.
 - Filtros combinados por texto, categoria e período.
 - Estado sem resultados e limpeza de filtros.
 - Painel com contagens e barras percentuais calculadas do recorte filtrado.
