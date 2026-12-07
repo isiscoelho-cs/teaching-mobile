@@ -1,0 +1,85 @@
+name: Mobile course validation
+
+on:
+  push:
+    branches: [feat/universo-if-avalia-mobile]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  estruturas:
+    name: Estruturas de Dados F01–F08
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.16.0
+          cache: npm
+          cache-dependency-path: lessons/extra/atividade-estruturas/package-lock.json
+      - run: npm install -g npm@11.19.0
+      - run: npm ci
+        working-directory: lessons/extra/atividade-estruturas
+      - run: npm run typecheck
+        working-directory: lessons/extra/atividade-estruturas
+      - run: npm run check
+        working-directory: lessons/extra/atividade-estruturas
+
+  aula-07:
+    name: Aula 07 missions M1–M4
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.16.0
+          cache: npm
+          cache-dependency-path: lessons/aula-07-estado-filtros/projeto/package-lock.json
+      - run: npm install -g npm@11.19.0
+      - run: npm ci
+        working-directory: lessons/aula-07-estado-filtros/projeto
+      - run: npm run typecheck
+        working-directory: lessons/aula-07-estado-filtros/projeto
+      - run: npm test
+        working-directory: lessons/aula-07-estado-filtros/projeto
+
+  eda-e-memorias:
+    name: Aula 05 EDA and Memórias TypeScript
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        project:
+          - lessons/2/eda-project
+          - lessons/2/memory-project
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.16.0
+      - run: npm install -g npm@11.19.0
+      - run: npm ci
+        working-directory: ${{ matrix.project }}
+      - run: npx tsc --noEmit
+        working-directory: ${{ matrix.project }}
+
+  universo-if-avalia:
+    name: Aula 06 routes and app typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.16.0
+      - run: npm install -g npm@11.19.0
+      - run: npm install
+        working-directory: lessons/3/universo-if-avalia
+      - run: npm run typecheck
+        working-directory: lessons/3/universo-if-avalia
+      - run: npm run doctor
+        working-directory: lessons/3/universo-if-avalia
+      - run: npx expo export --platform web
+        working-directory: lessons/3/universo-if-avalia
