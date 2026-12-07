@@ -5,8 +5,18 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "ios": {"supportsTablet": true},
-    "android": {"predictiveBackGestureEnabled": true},
-    "web": {"bundler": "metro"}
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "predictiveBackGestureEnabled": true
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "scheme": "universo-if-avalia",
+    "plugins": [
+      "expo-router"
+    ]
   }
 }
