@@ -34,7 +34,9 @@ Este roteiro separa evidência automática de observação humana. Não marque c
 
 ## Aula 06 — roteiro de teste do aplicativo
 
-**Status:** testes de CI/typecheck não substituem execução em aparelho. Marcar os resultados após abrir a aplicação.
+**Evidência de oficina da equipe:** o PDF da atividade de 07/10/2026 registra pontuação formativa de 10,0/10,0 na simulação e as respostas da equipe. Isso comprova o resultado da simulação da oficina, mas não substitui teste do aplicativo Expo em aparelho/emulador nem é nota oficial. O PDF contém nomes completos e deve permanecer no canal privado de entrega; não o publique neste repositório.
+
+**Status do teste nativo:** pendente de execução em aparelho/emulador.
 
 1. Abrir a lista de ações em `/acoes`.
 2. Abrir dois registros diferentes e confirmar título, resumo e ID.
@@ -52,10 +54,10 @@ Registre: aparelho/emulador, sistema/versão, data, versão/commit do app, resul
 
 ## Aula 07 — conferência visual
 
-**Status:** implementação integrada; revisão visual em navegador/aparelho ainda pendente.
+**Status:** implementação integrada e testes automatizados M1–M4 aprovados no CI. Revisão visual em navegador/aparelho ainda pendente.
 
 - Memórias: alternar trilha, buscar, filtrar por categoria e abrir detalhes.
-- EDA: filtrar por situação e período; combinar os filtros.
+- EDA: filtrar situação e período; combinar os filtros.
 - Confirmar que Limpar filtros restaura a coleção.
 - Confirmar estados de carregamento, erro, base vazia e nenhum resultado.
 - Conferir se resumo, contagens e barras mudam junto com o recorte.
