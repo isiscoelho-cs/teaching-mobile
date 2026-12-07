@@ -38,3 +38,8 @@ Para Android/iOS, use `npm start` e abra em dispositivo ou emulador. O projeto a
 
 ## Limites
 Dados inteiramente fictícios. O estado existe apenas em memória e é perdido ao reiniciar. Não há autenticação, backend, sincronização, integração com SUAP ou lançamento oficial de notas. A pilha de navegação local demonstra o fluxo das telas, mas não substitui um navegador nativo de produção. A lista acima é um roteiro; nenhum teste manual é declarado como concluído.
+
+
+## Integração da Aula 07
+
+O app importa os mesmos módulos de domínio da missão a partir de `src/aula07/`. Essa cópia fica dentro da raiz Expo para que o Metro resolva os módulos no bundle. O projeto independente `lessons/aula-07-estado-filtros/projeto/` permanece como ambiente de avaliação das missões M1–M4.
